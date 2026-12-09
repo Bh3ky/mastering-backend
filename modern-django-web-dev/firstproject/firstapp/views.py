@@ -1,6 +1,7 @@
 import sqlite3
 
-from django.shortcuts import render
+from .models import Book
+from django.shortcuts import render, get_object_or_404
 from django.http import HttpResponse
 
 
@@ -31,17 +32,8 @@ def books(request):
 
 
 def book(request, id):
-    conn = sqlite3.connect("mydata.sqlite3")
+    book = get_object_or_404(Book, id=id)
 
-    try:
-        cur = conn.cursor()
-        cur.execute("SELECT * FROM Books WHERE id = ?", (id,))
-        book = cur.fetchone()
+    context = {'book': book}
 
-    finally:
-        conn.close()
-
-    if book is None:
-        return HttpResponse("Book not found", status=404)
-
-    return HttpResponse(str(book))
+    return render(request, 'book.html', context)
