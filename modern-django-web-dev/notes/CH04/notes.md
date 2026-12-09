@@ -94,3 +94,56 @@ from django.shortcuts import render
 def index(request):
     return render(request, 'index.html')
 ```
+
+- NB: we can also pass the context data as a Python dictionary object, the `content_type` of the response (which is text/html by default), and the status code to the `render()` function. 
+
+
+**Template Context**
+
+The Django Template Language substitutes variable data at the appropriately marked placeholders inside the HTML script. 
+
+- use double curly brackets to mark a template variable. example:
+
+
+```html
+<html>
+    <body>
+        <h2>Hello, {{ name }}.</h2>
+    </body>
+</html>
+```
+
+The values to be substituted in all the template variables in the HTML script come from the Context object that we need to pass to the `render()` function. 
+
+Django builds the `Context` object from a Python dictionary, with its keys corresponding to the template variable names. The template engine, during the processing of the template, fills the place of the variable with the corresponding value in the dictionary. 
+
+- `render()` function call:
+
+```python
+render(request, template, context)
+```
+
+Since the context argument for the `render()` function is a dictionary, we can use the index to access a specific element. For example, if the context object is
+
+```python
+context = {"subjects": ["Phy", "Chem", "Maths"]}
+```
+
+then to render the 0th element in the template, we use `{{ subjects[0] }}`
+
+If it is a dictionary as:
+
+```python
+context = {"subjects": {"Phy": 60, "Che":70, "Maths":80}}
+```
+
+the template variable to be used to display the marks of "Phy" subject should be `{{ subjects["Phy"] }}`. 
+
+The dot (.) operator is used in the name of a template variable as a lookup for a certain attribute of an object. Example:
+
+```python
+context = { "teacher": Teacher(id = 1, name = "Anand Bose",
+subject = "Data Science", qualification = "ME, Ph.D")}
+```
+
+- to show the name of the teacher in the template output, the name of the template variable should be `{{ teacher.name }}`. 
