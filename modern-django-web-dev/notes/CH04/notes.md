@@ -146,4 +146,26 @@ context = { "teacher": Teacher(id = 1, name = "Anand Bose",
 subject = "Data Science", qualification = "ME, Ph.D")}
 ```
 
-- to show the name of the teacher in the template output, the name of the template variable should be `{{ teacher.name }}`. 
+- to show the name of the teacher in the template output, the name of the template variable should be `{{ teacher.name }}`.
+
+**Template Tags**
+
+Django Template Language provides various tags that add enhanced processing of the context, such as conditional formatting, iterating over a collection etc. 
+
+- template tags are put inside the symbols `{% and %}`. 
+
+
+1. `{% if %}` Tag
+
+To incorporate conditional processing inside the template, DTL has `{% if %}`, `{% elif %}`, `{% else %}`, and `{% endif %}` tags.
+
+- the `{% if %}` tag evaluates a variable, and if it's "true", the contents of the subsequent block are output. 
+- NB: each `{% if %}` tag must have a closing `{% endif %}` tag. in between there may be one or more `{% elif %}` tags and `{% else %}` tag.
+
+Now applying the same principle to our defined Book model. We are gonna add a new Boolean field `ebook` to indicate whether the book is available in ebook format or not.
+
+```python
+ebook = models.BooleanField(default=True)
+```
+
+- the default value of this field is True i.e., all books are available in ebook format.
