@@ -155,7 +155,7 @@ Django Template Language provides various tags that add enhanced processing of t
 - template tags are put inside the symbols `{% and %}`. 
 
 
-1. `{% if %}` Tag
+**1. `{% if %}` Tag**
 
 To incorporate conditional processing inside the template, DTL has `{% if %}`, `{% elif %}`, `{% else %}`, and `{% endif %}` tags.
 
@@ -169,3 +169,9 @@ ebook = models.BooleanField(default=True)
 ```
 
 - the default value of this field is True i.e., all books are available in ebook format.
+
+**2. `{% for %}` Tag**
+
+The `for` tag is employed in a template when the context variable is a collection of objects and we want to iterate over the collection.
+
+- NB: every `{% for %}` must have a corresponding `{% endfor %}` tag.
