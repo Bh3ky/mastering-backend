@@ -175,3 +175,46 @@ ebook = models.BooleanField(default=True)
 The `for` tag is employed in a template when the context variable is a collection of objects and we want to iterate over the collection.
 
 - NB: every `{% for %}` must have a corresponding `{% endfor %}` tag.
+
+Example: The view function below sends a list as the context to a given template.
+
+```python
+def langs(request):
+    context = {"langs": ["Python", "Java", "C++"]}
+    return render(request, 'template.html', context)
+```
+
+- here, we emplooy a `{% for %}`.. `. {% endfor %}` pair of tags to display the list of languages as the response. 
+
+```html
+<ul>
+    {% for lang in langs %}
+        <li>{{ lang }}</li>
+</ul>
+```
+
+- Django outputs the list when the browser is pointed to the URL route list/ [should be mapped to the `langs()` view in the `urls.py` module].
+
+## Form Templates
+
+The view functions we defined previously are basically invoked when a user visits their corresponding URL routes with the `HTTP` `GET` request, which retrieves one or more resources from the server.
+
+- `books()` view retrieves a list of books
+- `book()` view retrieves a book whose ID matches with the ID parameter in parses from the URL. 
+
+To add a new resource i.e., a book or to update any existing resource, we need to send a `POST` request, along with the data to add or upsate.
+
+An HTML form collects the data from the user in appropriate input elements (such as text box, radio buttons, drop-downs, etc) and sends it to a function on the server that parses the request data and uses it to add/ update a book. 
+
+NB: Django offers a robust form rendering API that makes it very convenient to construct a form with elements matching with the types of fields in the model definition and validate the data entered by the user before performing any action such as adding a new object or updating an existing object.
+
+**HTML Form**
+
+A simple HTML form that accepts input for fields in the Book model.
+
+Some things to note:
+
+- the method attribute of the form should be set to `POST`.
+- when the form is submitted, the form data is sent to a view function `addbook()`, which is the action attribute of the form.
+
+> NOTE: `{% csrf_token %}` tag inside the `<form>` ..  `</form>` code. This tag is Django’s mechanism against the CSRF attacks.

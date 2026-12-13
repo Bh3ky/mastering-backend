@@ -37,3 +37,14 @@ def book(request, id):
     context = {'book': book}
 
     return render(request, 'book.html', context)
+
+
+def books(request):
+    books = Book.objects.all()
+    context = {'books': books}
+    return render(request, 'list_books.html', context)
+
+
+def getbook(request):
+    context={}
+    return render(request, "bookform.html", context)
